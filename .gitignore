@@ -1,0 +1,23 @@
+# Go
+server/wordcloud
+server/go.sum
+
+# Node
+client/node_modules/
+client/public/
+client/dist/
+client/.vite/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

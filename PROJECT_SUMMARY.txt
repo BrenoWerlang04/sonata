@@ -1,0 +1,248 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                     PROJETO NUVEM DE PALAVRAS                            ║
+║                    Word Cloud Real-Time System                           ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+📋 INFORMAÇÕES GERAIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Nome do Projeto: Nuvem de Palavras (Word Cloud)
+Tipo: Aplicação Web Full-Stack com WebSockets
+Inspiração: Kahoot (sistema de salas interativas)
+Status: ✅ Projeto Completo e Funcional
+
+🎯 FUNCIONALIDADES PRINCIPAIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Criar sala com múltiplos temas/slides
+✅ Sistema de código único para cada sala (ex: ABC123)
+✅ Sistema de aprovação/rejeição de participantes
+✅ Comunicação em tempo real via WebSocket
+✅ Nuvem de palavras dinâmica e animada
+✅ Tamanho das palavras aumenta com repetição
+✅ Navegação entre slides (anterior/próximo)
+✅ Isolamento de dados por slide
+✅ Relatório completo ao encerrar sessão
+✅ Download de relatório em formato TXT
+✅ Interface responsiva e moderna
+✅ Sincronização automática entre todos os participantes
+
+🛠️ STACK TECNOLÓGICA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Backend:  Go 1.21+
+          └─ Gorilla WebSocket (comunicação real-time)
+          └─ Gorilla Mux (roteamento HTTP)
+          └─ UUID (geração de IDs únicos)
+
+Frontend: Svelte 4
+          └─ Vite 5 (build tool)
+          └─ Svelte Routing (navegação SPA)
+          └─ CSS3 (gradientes e animações)
+
+Protocolo: WebSocket (ws:// em dev, wss:// em prod)
+Formato: JSON para mensagens
+
+📁 ESTRUTURA DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+sonata/
+├── server/                     # Backend em Go
+│   ├── main.go                # Servidor WebSocket e HTTP
+│   ├── go.mod                 # Dependências Go
+│   └── go.sum                 # Lock de dependências
+│
+├── client/                     # Frontend em Svelte
+│   ├── src/
+│   │   ├── routes/            # Páginas da aplicação
+│   │   │   ├── Home.svelte           → Página inicial
+│   │   │   ├── CreateRoom.svelte     → Criar nova sala
+│   │   │   ├── JoinRoom.svelte       → Entrar em sala
+│   │   │   ├── OwnerRoom.svelte      → Interface do organizador
+│   │   │   ├── ParticipantRoom.svelte → Interface do participante
+│   │   │   └── Report.svelte         → Relatório final
+│   │   │
+│   │   ├── lib/               # Componentes reutilizáveis
+│   │   │   └── WordCloud.svelte      → Nuvem de palavras
+│   │   │
+│   │   ├── App.svelte         # Componente raiz + router
+│   │   └── main.js            # Entry point
+│   │
+│   ├── index.html             # HTML base
+│   ├── package.json           # Dependências Node.js
+│   ├── vite.config.js         # Configuração Vite
+│   └── svelte.config.js       # Configuração Svelte
+│
+├── README.md                   # 📖 Documentação completa
+├── QUICKSTART.md              # 🚀 Guia de início rápido
+├── EXAMPLES.md                # 💡 Exemplos de uso
+├── ARCHITECTURE.md            # 🏗️ Arquitetura técnica
+├── TESTING.md                 # 🧪 Guia de testes
+├── start-dev.sh               # Script de desenvolvimento
+├── build.sh                   # Script de build para produção
+└── .gitignore                 # Arquivos ignorados pelo Git
+
+📊 ESTATÍSTICAS DO PROJETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Total de Arquivos:      20
+Arquivos Go:            1 (main.go ~450 linhas)
+Componentes Svelte:     7 (páginas + componentes)
+Arquivos Config:        5 (package.json, vite, svelte, go.mod)
+Documentação:           5 (README, QUICKSTART, EXAMPLES, ARCHITECTURE, TESTING)
+Scripts:                2 (start-dev.sh, build.sh)
+
+🚀 COMO EXECUTAR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DESENVOLVIMENTO (Opção 1 - Script Automático):
+    ./start-dev.sh
+
+DESENVOLVIMENTO (Opção 2 - Manual):
+    Terminal 1: cd server && go run main.go
+    Terminal 2: cd client && npm run dev
+    Acesse: http://localhost:5173
+
+PRODUÇÃO:
+    ./build.sh
+    cd server && ./wordcloud
+    Acesse: http://localhost:8080
+
+⚙️ REQUISITOS DO SISTEMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Go 1.21 ou superior
+✓ Node.js 18 ou superior
+✓ npm ou yarn
+✓ Navegador moderno (Chrome, Firefox, Safari, Edge)
+
+🌐 ARQUITETURA DE COMUNICAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Cliente (Browser) ←─────────────────→ Servidor Go
+                  │  WebSocket (ws) │
+                  │   JSON Messages  │
+                  └──────────────────┘
+
+MENSAGENS IMPLEMENTADAS:
+  Cliente → Servidor:
+    • join_as_owner     → Dono entra na sala
+    • request_join      → Participante solicita entrada
+    • approve_user      → Aprovar participante
+    • reject_user       → Rejeitar participante
+    • submit_word       → Enviar palavra
+    • next_slide        → Próximo slide
+    • prev_slide        → Slide anterior
+    • end_session       → Encerrar sessão
+
+  Servidor → Cliente(s):
+    • joined            → Confirmação de entrada
+    • approved          → Participante aprovado
+    • rejected          → Participante rejeitado
+    • pending_user      → Nova solicitação (broadcast)
+    • user_joined       → Usuário entrou (broadcast)
+    • word_update       → Atualização da nuvem (broadcast)
+    • slide_changed     → Mudança de slide (broadcast)
+    • session_ended     → Sessão encerrada (broadcast)
+    • error             → Erro genérico
+
+🔐 ESTRUTURAS DE DADOS (GO)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Hub:
+  - rooms      map[string]*Room
+  - register   chan *Client
+  - unregister chan *Client
+
+Room:
+  - ID            string
+  - OwnerID       string
+  - Name          string
+  - Clients       map[*Client]bool
+  - PendingUsers  map[string]*PendingUser
+  - CurrentSlide  int
+  - Slides        []Slide
+
+Slide:
+  - ID          string
+  - Theme       string
+  - Words       map[string]int    ← Palavra: Contagem
+  - IsFinished  bool
+
+Client:
+  - ID       string
+  - Username string
+  - Conn     *websocket.Conn
+  - Room     *Room
+  - IsOwner  bool
+
+💡 CASOS DE USO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Reuniões de Brainstorming
+2. Aulas Interativas
+3. Pesquisas de Mercado
+4. Retrospectivas Ágeis
+5. Eventos e Conferências
+6. Workshops e Treinamentos
+7. Sessões de Feedback
+8. Quebra-gelo em Reuniões
+
+📚 DOCUMENTAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+README.md         → Visão geral, instalação, uso básico
+QUICKSTART.md     → Guia rápido de 3 passos para iniciar
+EXAMPLES.md       → Casos de uso práticos e exemplos
+ARCHITECTURE.md   → Detalhes técnicos da arquitetura
+TESTING.md        → Guia completo de testes manuais
+
+🔧 MELHORIAS FUTURAS SUGERIDAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+☐ Sistema de autenticação (login/senha)
+☐ Persistência em banco de dados (PostgreSQL)
+☐ Redis para cache e pub/sub
+☐ Exportar relatório em PDF
+☐ Gráficos e visualizações avançadas
+☐ Chat entre participantes
+☐ Temas visuais personalizáveis
+☐ Limite de tempo por slide (timer)
+☐ Sistema de votação nas palavras
+☐ Histórico de sessões
+☐ Testes automatizados (E2E)
+☐ Docker e Docker Compose
+☐ CI/CD pipeline
+☐ Monitoramento (Prometheus)
+☐ Rate limiting
+☐ Modo offline (Progressive Web App)
+
+🎨 DESIGN E UX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Gradientes modernos (roxo e rosa)
+• Animações suaves (fade-in, scale, transitions)
+• Cards com sombras (box-shadow)
+• Bordas arredondadas (border-radius)
+• Responsive design
+• Cores aleatórias na nuvem
+• Posicionamento aleatório das palavras
+• Tamanho dinâmico baseado em frequência
+
+🔒 SEGURANÇA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✓ Validação de roomId + ownerId para controle de sala
+✓ Permissões diferenciadas (dono vs participante)
+✓ CheckOrigin configurável
+⚠ CORS aberto em desenvolvimento (ajustar para produção)
+⚠ Sem rate limiting (adicionar em produção)
+⚠ Sem validação de tamanho de palavra (adicionar limite)
+
+📈 ESCALABILIDADE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Atual:
+  • Armazenamento em memória
+  • Single server
+  • Sem persistência
+
+Para escalar:
+  • Redis para state compartilhado
+  • PostgreSQL para histórico
+  • Load balancer com sticky sessions
+  • Horizontal scaling com Redis Pub/Sub
+
+📝 LICENÇA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MIT License
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║  Para começar: ./start-dev.sh ou leia QUICKSTART.md                     ║
+║  Documentação completa: README.md                                        ║
+╚══════════════════════════════════════════════════════════════════════════╝
